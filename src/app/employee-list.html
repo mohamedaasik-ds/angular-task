@@ -1,0 +1,6 @@
+<ul>
+  <li *ngFor="let emp of employees">
+    {{ emp }}
+    <button (click)="remove(emp)">Delete</button>
+  </li>
+</ul>

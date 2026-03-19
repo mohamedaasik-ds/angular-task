@@ -1,17 +1,6 @@
-<h1>{{ title }}</h1>
+<h2>Employees</h2>
 
-<button (click)="toggleEmployees()">
-  Toggle Employees
-</button>
-
-<div *ngIf="showEmployees">
-
-  <h3>Employee List</h3>
-
-  <ul>
-    <li *ngFor="let emp of employees">
-      {{ emp }}
-    </li>
-  </ul>
-
-</div>
+<employee-list
+  [employees]="employees"
+  (deleteEvent)="deleteEmployee($event)">
+</employee-list>
