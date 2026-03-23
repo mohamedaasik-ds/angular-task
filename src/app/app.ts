@@ -1,21 +1,20 @@
-import { CommonModule } from '@angular/common';
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { UserService } from './user.service';
 
 @Component({
   selector: 'app-root',
-  imports: [CommonModule],
+  standalone: true,
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  providers: [UserService]
 })
 export class App {
-  title = "Angular tasks";
 
-  showEmployees = true;
+  users: string[] = [];
 
-  employees = ["Mohamed", "Aasik"];
+  constructor(private userService: UserService) {}
 
-  toggleEmployees() {
-    this.showEmployees = !this.showEmployees;
+  ngOnInit() {
+    this.users = this.userService.getUsers();
   }
+
 }
