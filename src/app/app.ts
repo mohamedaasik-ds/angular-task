@@ -1,18 +1,21 @@
-import { Component } from '@angular/core';
-import { EmployeeListComponent } from './employee-list.component';
+import { CommonModule } from '@angular/common';
+import { Component, signal } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
-  standalone: true,
-  imports: [EmployeeListComponent],
-  templateUrl: './app.html'
+  imports: [CommonModule],
+  templateUrl: './app.html',
+  styleUrl: './app.css'
 })
 export class App {
+  title = "Angular tasks";
+
+  showEmployees = true;
 
   employees = ["Mohamed", "Aasik"];
 
-  deleteEmployee(name: string) {
-    this.employees = this.employees.filter(emp => emp !== name);
+  toggleEmployees() {
+    this.showEmployees = !this.showEmployees;
   }
-
 }
