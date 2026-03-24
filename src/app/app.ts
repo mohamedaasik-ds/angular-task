@@ -1,21 +1,31 @@
-import { CommonModule } from '@angular/common';
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-root',
-  imports: [CommonModule],
-  templateUrl: './app.html',
-  styleUrl: './app.css'
+  standalone: true,
+  imports: [FormsModule],
+  templateUrl: './app.html'
 })
 export class App {
-  title = "Angular tasks";
 
-  showEmployees = true;
+  title = "Data Binding Demo";
 
-  employees = ["Mohamed", "Aasik"];
+  name = "Mohamed";        
+  inputValue = "";         
 
-  toggleEmployees() {
-    this.showEmployees = !this.showEmployees;
+  sayHello() {
+    console.log("Hello " + this.name);
   }
+
+  
+  onInput(event: any) {
+    this.inputValue = event.target.value;
+  }
+
+  
+  submitForm() {
+    console.log("Form submitted:", this.name);
+  }
+
 }

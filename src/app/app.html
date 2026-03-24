@@ -1,17 +1,29 @@
-<h1>{{ title }}</h1>
+<h2>{{ title }}</h2> 
 
-<button (click)="toggleEmployees()">
-  Toggle Employees
-</button>
+<hr>
 
-<div *ngIf="showEmployees">
+<h3>Property Binding</h3>
+<input [value]="name">
+<p>Value from TS: {{ name }}</p>
 
-  <h3>Employee List</h3>
+<hr>
 
-  <ul>
-    <li *ngFor="let emp of employees">
-      {{ emp }}
-    </li>
-  </ul>
+<h3>Event Binding</h3>
+<input (input)="onInput($event)">
+<p>Typed Value: {{ inputValue }}</p>
 
-</div>
+<button (click)="sayHello()">Click Me</button>
+
+<hr>
+
+<h3>Two-Way Binding</h3>
+<input [(ngModel)]="name" name="name">
+<p>Live Value: {{ name }}</p>
+
+<hr>
+
+<h3>Form Example</h3>
+<form (ngSubmit)="submitForm()">
+  <input [(ngModel)]="name" name="name">
+  <button type="submit">Submit</button>
+</form>
