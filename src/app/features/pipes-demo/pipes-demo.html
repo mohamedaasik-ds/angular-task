@@ -1,0 +1,13 @@
+<h2>Pipes Demo</h2>
+
+<!-- Inbuilt Pipes -->
+<p>Uppercase: {{ name | uppercase }}</p>
+<p>Lowercase: {{ name | lowercase }}</p>
+<p>Date: {{ today | date:'dd/MM/yyyy' }}</p>
+<p>Currency: {{ price | currency:'INR' }}</p>
+
+<!-- Custom Pipe -->
+<p>Custom Capitalize: {{ name | capitalize }}</p>
+
+<!-- Chaining -->
+<p>Chained: {{ name | lowercase | capitalize }}</p>
