@@ -1,0 +1,23 @@
+<h2>Structural Directives</h2>
+
+<!-- ngIf -->
+<p *ngIf="isLoggedIn">User is logged in</p>
+<p *ngIf="!isLoggedIn">User is not logged in</p>
+
+<hr>
+
+<!-- ngFor -->
+<ul>
+  <li *ngFor="let user of users">{{ user }}</li>
+</ul>
+
+<hr>
+
+<!-- ngSwitch -->
+<div [ngSwitch]="role">
+
+  <p *ngSwitchCase="'admin'">Admin Access</p>
+  <p *ngSwitchCase="'user'">User Access</p>
+  <p *ngSwitchDefault>No Access</p>
+
+</div>
